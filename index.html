@@ -4,304 +4,187 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Health Monitor</title>
-  <style>
-    :root {
-      --bg: #0b0d12;
-      --surface: #131722;
-      --border: #23293a;
-      --text: #e8ecf4;
-      --muted: #8b95a8;
-      --cyan: #22d3ee;
-      --violet: #a855f7;
-      --green: #34d399;
-      --amber: #fbbf24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 28px 18px; min-height: 100vh; }
-    .container { max-width: 820px; margin: 0 auto; }
-
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    h1 { font-size: 1.5rem; letter-spacing: 0.4px; }
-    .badge { font-size: 0.8rem; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
-    .badge.connected { color: var(--green); border-color: rgba(52, 211, 153, 0.4); }
-
-    .controls { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    button {
-      padding: 11px 20px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s, border-color 0.2s;
-    }
-    button:hover:not(:disabled) { border-color: var(--cyan); }
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #080a0f; border: none; }
-
-    .status-panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; margin-bottom: 20px;
-    }
-    .status-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .status-title { font-size: 1.1rem; font-weight: 600; color: var(--cyan); }
-    .status-timer { font-size: 1.1rem; font-weight: 700; color: var(--amber); }
-    .status-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
-    .progress-track { height: 8px; background: #1c2230; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--violet), var(--cyan)); transition: width 0.35s ease; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .card-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; }
-    .card-value { font-size: 1.9rem; font-weight: 700; }
-    .card-unit { font-size: 0.9rem; color: var(--muted); margin-left: 4px; font-weight: 400; }
-
-    .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-    .log-actions { display: flex; gap: 8px; }
-    .log-actions button { padding: 7px 13px; font-size: 0.82rem; }
-
-    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 0.9rem; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
-    tr:last-child td { border-bottom: none; }
-    .empty { text-align: center; color: var(--muted); padding: 24px; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
   <div class="container">
-    <header>
-      <h1>Smart Health Monitor</h1>
-      <span id="connBadge" class="badge">Disconnected</span>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Smart Health Monitor</h1>
+          <p class="subtitle">Arduino UNO Biometric &amp; Environment Telemetry</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span id="connBadge" class="badge">Disconnected</span>
+      </div>
     </header>
 
-    <div class="controls">
-      <button id="connectBtn">1. Connect Arduino (USB)</button>
-      <button id="startBtn" class="btn-primary" disabled>2. Start 34s Scan</button>
-    </div>
+    <!-- Action Bar -->
+    <section class="controls-bar">
+      <button id="connectBtn" class="btn-secondary">
+        1. Connect Arduino (USB)
+      </button>
+      <button id="startBtn" class="btn-primary" disabled>
+        2. Start 34s Guided Scan
+      </button>
+    </section>
 
-    <div class="status-panel">
-      <div class="status-top">
-        <span id="stageTitle" class="status-title">Waiting to connect...</span>
-        <span id="timerText" class="status-timer">--</span>
-      </div>
-      <div id="stageDesc" class="status-desc">Connect your Arduino UNO via USB, then click Start Scan.</div>
-      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-    </div>
+    <!-- Live Scan Stage -->
+    <section id="statusPanel" class="status-panel">
+      <div class="anim-box">
+        <!-- Idle Sonar Animation -->
+        <svg id="svgIdle" width="76" height="76" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1.5" />
+          <circle cx="40" cy="40" r="20" fill="none" stroke="rgba(168,85,247,0.28)" stroke-width="1.5" />
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="45 145" class="anim-spin" />
+          <circle cx="40" cy="40" r="7" fill="#22d3ee" class="anim-idle" />
+        </svg>
 
-    <div class="grid">
-      <div class="card">
-        <div class="card-label">Heart Rate</div>
-        <div class="card-value"><span id="valBpm">--</span><span class="card-unit">BPM</span></div>
-      </div>
-      <div class="card">
-        <div class="card-label">Body Temp (LM35)</div>
-        <div class="card-value"><span id="valBody">--</span><span class="card-unit">°C</span></div>
-      </div>
-      <div class="card">
-        <div class="card-label">Room Temp (DHT11)</div>
-        <div class="card-value"><span id="valRoom">--</span><span class="card-unit">°C</span></div>
-      </div>
-      <div class="card">
-        <div class="card-label">Humidity (DHT11)</div>
-        <div class="card-value"><span id="valHum">--</span><span class="card-unit">%</span></div>
-      </div>
-    </div>
+        <!-- Pulse Heart + Live ECG Wave Animation -->
+        <svg id="svgPulse" class="hidden" width="84" height="76" viewBox="0 0 96 76">
+          <path class="anim-ecg" fill="none" stroke="rgba(244,63,94,0.45)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 42 H24 L31 24 L39 56 L47 16 L55 48 L62 42 H92" />
+          <path class="anim-heart" fill="#f43f5e"
+            d="M48 56s-18-11.2-18-23.6C30 25.3 35.5 20 41.6 20c3.6 0 6.4 2 6.4 2s2.8-2 6.4-2C60.5 20 66 25.3 66 32.4 66 44.8 48 56 48 56z"/>
+        </svg>
 
-    <div class="log-header">
-      <h2>Scan History</h2>
-      <div class="log-actions">
-        <button id="exportBtn">Export CSV</button>
-        <button id="clearBtn">Clear Log</button>
-      </div>
-    </div>
+        <!-- Switch Sensor Animation -->
+        <svg id="svgSwitch" class="hidden" width="72" height="72" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(251,191,36,0.25)" stroke-width="2" class="anim-idle" />
+          <path class="anim-switch" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
+            d="M16 32h30m-11-11 11 11-11 11"/>
+        </svg>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Date & Time</th>
-          <th>Pulse (BPM)</th>
-          <th>Body Temp</th>
-          <th>Room Temp</th>
-          <th>Humidity</th>
-        </tr>
-      </thead>
-      <tbody id="logBody"></tbody>
-    </table>
+        <!-- Rising Thermometer + Heat Wave Animation -->
+        <svg id="svgTemp" class="hidden" width="74" height="76" viewBox="0 0 74 76">
+          <!-- Animated Heat Waves -->
+          <path class="anim-heat" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" d="M14 20 Q11 26 14 32" />
+          <path class="anim-heat heat-delay" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" d="M60 20 Q63 26 60 32" />
+          <!-- Thermometer Body -->
+          <rect x="30" y="10" width="14" height="38" rx="7" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+          <circle cx="37" cy="52" r="11" fill="#f43f5e" stroke="#e2e8f0" stroke-width="2.5"/>
+          <rect id="thermMercury" x="33" y="32" width="8" height="18" rx="3" fill="#f43f5e" />
+          <!-- Ticks -->
+          <line x1="47" y1="18" x2="53" y2="18" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="47" y1="26" x2="52" y2="26" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="47" y1="34" x2="53" y2="34" stroke="#94a3b8" stroke-width="2"/>
+        </svg>
+
+        <!-- Done Self-Drawing Checkmark -->
+        <svg id="svgDone" class="hidden" width="68" height="68" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#34d399" stroke-width="3" class="anim-check-ring" />
+          <path fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
+            d="M20 33l8 8 16-18" class="anim-check-mark" />
+        </svg>
+      </div>
+
+      <div class="status-content">
+        <div class="status-top">
+          <span id="stageTitle" class="status-title">Waiting to connect...</span>
+          <span id="timerText" class="status-timer">--</span>
+        </div>
+        <p id="stageDesc" class="status-desc">Connect your Arduino UNO via USB, then click Start 34s Guided Scan.</p>
+
+        <!-- 3-Step Visual Pill Tracker -->
+        <div class="step-pills">
+          <span id="pillPulse" class="step-pill">1. Pulse (15s)</span>
+          <span id="pillSwitch" class="step-pill">2. Switch (4s)</span>
+          <span id="pillTemp" class="step-pill">3. Temp (15s)</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metric Cards -->
+    <section class="grid">
+      <div id="cardPulse" class="card card-pulse">
+        <div class="card-header">
+          <span class="card-label">Heart Rate</span>
+          <span class="sensor-tag">PULSE</span>
+        </div>
+        <div class="card-value">
+          <span id="valBpm">--</span><span class="card-unit">BPM</span>
+        </div>
+      </div>
+
+      <div id="cardBody" class="card card-body">
+        <div class="card-header">
+          <span class="card-label">Body Temp</span>
+          <span class="sensor-tag">LM35</span>
+        </div>
+        <div class="card-value">
+          <span id="valBody">--</span><span class="card-unit">°C</span>
+        </div>
+      </div>
+
+      <div class="card card-env">
+        <div class="card-header">
+          <span class="card-label">Room Temp</span>
+          <span id="liveRoom" class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div class="card-value">
+          <span id="valRoom">--</span><span class="card-unit">°C</span>
+        </div>
+      </div>
+
+      <div class="card card-env">
+        <div class="card-header">
+          <span class="card-label">Humidity</span>
+          <span id="liveHum" class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div class="card-value">
+          <span id="valHum">--</span><span class="card-unit">%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scan History -->
+    <section class="history-section">
+      <div class="log-header">
+        <div>
+          <h2>Scan History</h2>
+          <p class="log-sub">Automatically saved to logs.json</p>
+        </div>
+        <div class="log-actions">
+          <button id="exportBtn" class="btn-ghost">Export CSV</button>
+          <button id="clearBtn" class="btn-ghost btn-danger">Clear Log</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Pulse</th>
+              <th>Body Temp</th>
+              <th>Room Temp</th>
+              <th>Humidity</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
-  <script>
-    const STORAGE_KEY = "shms_health_logs_v1";
-    let port, writer, reader;
-
-    const connectBtn = document.getElementById("connectBtn");
-    const startBtn = document.getElementById("startBtn");
-    const connBadge = document.getElementById("connBadge");
-    const stageTitle = document.getElementById("stageTitle");
-    const stageDesc = document.getElementById("stageDesc");
-    const timerText = document.getElementById("timerText");
-    const progressFill = document.getElementById("progressFill");
-
-    const valBpm = document.getElementById("valBpm");
-    const valBody = document.getElementById("valBody");
-    const valRoom = document.getElementById("valRoom");
-    const valHum = document.getElementById("valHum");
-    const logBody = document.getElementById("logBody");
-
-    function loadLogs() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    }
-
-    function saveLog(entry) {
-      const logs = loadLogs();
-      logs.unshift(entry);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      renderLogs();
-    }
-
-    function renderLogs() {
-      const logs = loadLogs();
-      if (!logs.length) {
-        logBody.innerHTML = '<tr><td colspan="5" class="empty">No scans recorded yet.</td></tr>';
-        return;
-      }
-      logBody.innerHTML = logs.map(l => `
-        <tr>
-          <td>${l.time}</td>
-          <td>${l.bpm} BPM</td>
-          <td>${l.bodyTemp} °C</td>
-          <td>${l.roomTemp} °C</td>
-          <td>${l.humidity}%</td>
-        </tr>
-      `).join("");
-    }
-
-    connectBtn.addEventListener("click", async () => {
-      if (!("serial" in navigator)) {
-        alert("Web Serial API requires Google Chrome or Microsoft Edge.");
-        return;
-      }
-      try {
-        port = await navigator.serial.requestPort();
-        await port.open({ baudRate: 9600 });
-
-        const textEncoder = new TextEncoderStream();
-        textEncoder.readable.pipeTo(port.writable);
-        writer = textEncoder.writable.getWriter();
-
-        connBadge.textContent = "Connected";
-        connBadge.classList.add("connected");
-        connectBtn.disabled = true;
-        startBtn.disabled = false;
-        stageTitle.textContent = "Ready to Scan";
-        stageDesc.textContent = "Place your finger lightly on the Pulse Sensor, then click Start 34s Scan.";
-        readLoop();
-      } catch (err) {
-        console.error(err);
-        alert("Could not connect. Make sure Arduino IDE Serial Monitor is CLOSED.");
-      }
-    });
-
-    startBtn.addEventListener("click", async () => {
-      if (!writer) return;
-      startBtn.disabled = true;
-      valBpm.textContent = "--";
-      valBody.textContent = "--";
-      valRoom.textContent = "--";
-      valHum.textContent = "--";
-      progressFill.style.width = "0%";
-      await writer.write("START\n");
-    });
-
-    async function readLoop() {
-      const textDecoder = new TextDecoderStream();
-      port.readable.pipeTo(textDecoder.writable);
-      reader = textDecoder.readable.getReader();
-
-      let buffer = "";
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += value;
-        const lines = buffer.split("\n");
-        buffer = lines.pop();
-        for (const line of lines) {
-          handleMessage(line.trim());
-        }
-      }
-    }
-
-    function handleMessage(raw) {
-      if (!raw.startsWith("{")) return;
-      try {
-        const data = JSON.parse(raw);
-
-        if (data.stage === "PULSE") {
-          const pct = ((15 - data.sec) / 34) * 100;
-          stageTitle.textContent = "Step 1/2: Measuring Pulse";
-          stageDesc.textContent = "Keep your fingertip lightly on the Pulse Sensor...";
-          timerText.textContent = `${data.sec}s`;
-          progressFill.style.width = `${Math.max(5, pct)}%`;
-          valBpm.textContent = data.bpm;
-        }
-        else if (data.stage === "PROMPT_TEMP") {
-          const pct = ((15 + (4 - data.sec)) / 34) * 100;
-          stageTitle.textContent = "Switch Sensor Now!";
-          stageDesc.textContent = "Touch and hold the LM35 temperature sensor between your fingers.";
-          timerText.textContent = `${data.sec}s`;
-          progressFill.style.width = `${pct}%`;
-        }
-        else if (data.stage === "TEMP") {
-          const pct = ((19 + (15 - data.sec)) / 34) * 100;
-          stageTitle.textContent = "Step 2/2: Measuring Body Temperature";
-          stageDesc.textContent = "Hold the LM35 steadily while it stabilizes...";
-          timerText.textContent = `${data.sec}s`;
-          progressFill.style.width = `${pct}%`;
-          valBody.textContent = data.bodyTemp.toFixed(1);
-        }
-        else if (data.stage === "DONE") {
-          stageTitle.textContent = "Scan Complete";
-          stageDesc.textContent = "Results synced with OLED and saved to your history log.";
-          timerText.textContent = "Done";
-          progressFill.style.width = "100%";
-
-          valBpm.textContent = data.bpm;
-          valBody.textContent = data.bodyTemp.toFixed(1);
-          valRoom.textContent = data.roomTemp.toFixed(1);
-          valHum.textContent = data.humidity;
-
-          saveLog({
-            time: new Date().toLocaleString(),
-            bpm: data.bpm,
-            bodyTemp: data.bodyTemp.toFixed(1),
-            roomTemp: data.roomTemp.toFixed(1),
-            humidity: data.humidity
-          });
-          startBtn.disabled = false;
-        }
-      } catch (e) {
-        console.warn("Parse error:", raw);
-      }
-    }
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const logs = loadLogs();
-      if (!logs.length) return alert("No logs to export.");
-      const csv = [
-        "Date & Time,BPM,Body Temp (C),Room Temp (C),Humidity (%)",
-        ...logs.map(l => `"${l.time}",${l.bpm},${l.bodyTemp},${l.roomTemp},${l.humidity}`)
-      ].join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "health_monitor_log.csv";
-      a.click();
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      if (confirm("Clear all saved health logs?")) {
-        localStorage.removeItem(STORAGE_KEY);
-        renderLogs();
-      }
-    });
-
-    renderLogs();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
