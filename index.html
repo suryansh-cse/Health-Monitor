@@ -43,6 +43,27 @@
       </button>
     </section>
 
+    <section class="hw-control-panel" aria-label="Virtual Arduino Button">
+  <button id="virtualBtn" class="virtual-btn" type="button">
+    <span class="hold-fill" aria-hidden="true"></span>
+    <span class="virtual-btn-content">
+      <span class="btn-badge">VIRTUAL D3</span>
+      <strong id="virtualBtnTitle">Tap: Switch to Vitals (VIT)</strong>
+      <small id="virtualBtnHint">Hold 1.2s: Trigger SOS</small>
+    </span>
+  </button>
+
+  <div class="quick-cmd-row">
+    <button class="quick-cmd" type="button" data-cmd="START">Start Scan</button>
+    <button class="quick-cmd" type="button" data-cmd="ENV">Room Env</button>
+    <button class="quick-cmd clear-cmd" type="button" data-cmd="CLEAR">Clear / Mute</button>
+  </div>
+
+  <p id="virtualBtnStatus" class="btn-status" aria-live="polite">
+    Ready — connect Arduino USB to send commands.
+  </p>
+</section>
+
     <!-- Live Scan Stage -->
     <section id="statusPanel" class="status-panel">
       <div class="anim-box">

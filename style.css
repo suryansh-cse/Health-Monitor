@@ -676,7 +676,7 @@ td:not(:first-child) {
   font-family: "Inter", sans-serif !important;
   text-align: center;
   color: var(--muted);
-  padding: 32px;
+  padding: 32px
 }
 
 /* Mobile Polish */
@@ -686,4 +686,124 @@ td:not(:first-child) {
   .status-panel { flex-direction: column; text-align: center; }
   .status-top { justify-content: center; }
   .step-pills { justify-content: center; }
+}
+
+.hw-control-panel {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin-top: 1rem;
+}
+
+.virtual-btn {
+  --hold-ms: 1200ms;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #141821;
+  color: #f3f6fc;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.virtual-btn:hover {
+  border-color: rgba(96, 165, 250, 0.65);
+}
+
+.virtual-btn:active,
+.virtual-btn.holding {
+  transform: scale(0.985);
+}
+
+.virtual-btn .hold-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.35), rgba(220, 38, 38, 0.75));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.15s ease;
+  pointer-events: none;
+}
+
+.virtual-btn.holding .hold-fill {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms) linear;
+}
+
+.virtual-btn.sos-active {
+  border-color: #ef4444;
+  background: #2b1216;
+  animation: sosPulse 1.1s infinite alternate;
+}
+
+@keyframes sosPulse {
+  from { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+  to { box-shadow: 0 0 18px rgba(239, 68, 68, 0.45); }
+}
+
+.virtual-btn-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.btn-badge {
+  width: fit-content;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.virtual-btn.sos-active .btn-badge {
+  background: rgba(239, 68, 68, 0.28);
+  color: #fca5a5;
+}
+
+.virtual-btn small {
+  color: #94a3b8;
+}
+
+.quick-cmd-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.quick-cmd {
+  padding: 0.6rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1b2130;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-cmd:hover {
+  background: #252e42;
+}
+
+.quick-cmd.clear-cmd:hover {
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #6ee7b7;
+}
+
+.btn-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
 }
