@@ -17,9 +17,9 @@
     <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">
+        <div class="brand-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
           </svg>
         </div>
         <div>
@@ -30,49 +30,44 @@
 
       <div class="header-right">
         <span id="connBadge" class="badge">Disconnected</span>
-        <button class="theme-toggle" aria-label="Toggle light/dark mode" data-theme-btn>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 01-2 2H5a2 2 0 01-2-2V3a2 2 0 012-2h11a2 2 0 012 2v"/><circle cx="10" cy="15" r="6"/><path d="M16 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v"/>
-</svg>
-          <span>Light</span>
-        </button>
       </div>
     </header>
 
     <!-- Action Bar -->
-    <section class="controls-bar">
-      <button id="connectBtn" class="btn-secondary">
+    <section class="controls-bar" aria-label="Connection and Scan Controls">
+      <button id="connectBtn" class="btn-secondary" type="button">
         1. Connect Arduino (USB)
       </button>
-      <button id="startBtn" class="btn-primary" disabled>
+      <button id="startBtn" class="btn-primary" type="button" disabled>
         2. Start 34s Guided Scan
       </button>
     </section>
 
+    <!-- Virtual D3 Button Panel -->
     <section class="hw-control-panel" aria-label="Virtual Arduino Button">
-  <button id="virtualBtn" class="virtual-btn" type="button">
-    <span class="hold-fill" aria-hidden="true"></span>
-    <span class="virtual-btn-content">
-      <span class="btn-badge">VIRTUAL D3</span>
-      <strong id="virtualBtnTitle">Tap: Switch to Vitals (VIT)</strong>
-      <small id="virtualBtnHint">Hold 1.2s: Trigger SOS</small>
-    </span>
-  </button>
+      <button id="virtualBtn" class="virtual-btn" type="button" aria-describedby="virtualBtnHint virtualBtnStatus">
+        <span class="hold-fill" aria-hidden="true"></span>
+        <span class="virtual-btn-content">
+          <span class="btn-badge">VIRTUAL D3</span>
+          <strong id="virtualBtnTitle">Tap: Switch to Vitals (VIT)</strong>
+          <small id="virtualBtnHint">Hold 1.2s: Trigger SOS</small>
+        </span>
+      </button>
 
-  <div class="quick-cmd-row">
-    <button class="quick-cmd" type="button" data-cmd="VIT">Vitals</button>
-    <button class="quick-cmd" type="button" data-cmd="ENV">Room Env</button>
-    <button class="quick-cmd clear-cmd" type="button" data-cmd="CLEAR">Clear / Mute</button>
-  </div>
+      <div class="quick-cmd-row">
+        <button class="quick-cmd" type="button" data-cmd="VIT">Vitals</button>
+        <button class="quick-cmd" type="button" data-cmd="ENV">Room Env</button>
+        <button class="quick-cmd clear-cmd" type="button" data-cmd="CLEAR">Clear / Mute</button>
+      </div>
 
-  <p id="virtualBtnStatus" class="btn-status" aria-live="polite">
-    Ready — connect Arduino USB to send commands.
-  </p>
-</section>
+      <p id="virtualBtnStatus" class="btn-status" aria-live="polite">
+        Ready — connect Arduino USB to send commands.
+      </p>
+    </section>
 
     <!-- Live Scan Stage -->
     <section id="statusPanel" class="status-panel">
-      <div class="anim-box">
+      <div class="anim-box" aria-hidden="true">
         <!-- Idle Sonar Animation -->
         <svg id="svgIdle" width="76" height="76" viewBox="0 0 80 80">
           <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1.5" />
@@ -86,14 +81,14 @@
           <path class="anim-ecg" fill="none" stroke="rgba(244,63,94,0.45)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
             d="M4 42 H24 L31 24 L39 56 L47 16 L55 48 L62 42 H92" />
           <path class="anim-heart" fill="#f43f5e"
-            d="M48 56s-18-11.2-18-23.6C30 25.3 35.5 20 41.6 20c3.6 0 6.4 2 6.4 2s2.8-2 6.4-2C60.5 20 66 25.3 66 32.4 66 44.8 48 56 48 56z"/>
+            d="M48 56s-18-11.2-18-23.6C30 25.3 35.5 20 41.6 20c3.6 0 6.4 2 6.4 2s2.8-2 6.4-2C60.5 20 66 25.3 66 32.4 66 44.8 48 56 48 56z" />
         </svg>
 
         <!-- Switch Sensor Animation -->
         <svg id="svgSwitch" class="hidden" width="72" height="72" viewBox="0 0 64 64">
           <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(251,191,36,0.25)" stroke-width="2" class="anim-idle" />
           <path class="anim-switch" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
-            d="M16 32h30m-11-11 11 11-11 11"/>
+            d="M16 32h30m-11-11 11 11-11 11" />
         </svg>
 
         <!-- Rising Thermometer + Heat Wave Animation -->
@@ -102,13 +97,13 @@
           <path class="anim-heat" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" d="M14 20 Q11 26 14 32" />
           <path class="anim-heat heat-delay" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" d="M60 20 Q63 26 60 32" />
           <!-- Thermometer Body -->
-          <rect x="30" y="10" width="14" height="38" rx="7" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
-          <circle cx="37" cy="52" r="11" fill="#f43f5e" stroke="#e2e8f0" stroke-width="2.5"/>
+          <rect x="30" y="10" width="14" height="38" rx="7" fill="none" stroke="#e2e8f0" stroke-width="2.5" />
+          <circle cx="37" cy="52" r="11" fill="#f43f5e" stroke="#e2e8f0" stroke-width="2.5" />
           <rect id="thermMercury" x="33" y="32" width="8" height="18" rx="3" fill="#f43f5e" />
           <!-- Ticks -->
-          <line x1="47" y1="18" x2="53" y2="18" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="47" y1="26" x2="52" y2="26" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="47" y1="34" x2="53" y2="34" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="47" y1="18" x2="53" y2="18" stroke="#94a3b8" stroke-width="2" />
+          <line x1="47" y1="26" x2="52" y2="26" stroke="#94a3b8" stroke-width="2" />
+          <line x1="47" y1="34" x2="53" y2="34" stroke="#94a3b8" stroke-width="2" />
         </svg>
 
         <!-- Done Self-Drawing Checkmark -->
@@ -140,7 +135,7 @@
     </section>
 
     <!-- Metric Cards -->
-    <section class="grid">
+    <section class="grid" aria-label="Sensor Metrics">
       <div id="cardPulse" class="card card-pulse">
         <div class="card-header">
           <span class="card-label">Heart Rate</span>
@@ -190,8 +185,8 @@
           <p class="log-sub">Automatically saved to logs.json</p>
         </div>
         <div class="log-actions">
-          <button id="exportBtn" class="btn-ghost">Export CSV</button>
-          <button id="clearBtn" class="btn-ghost btn-danger">Clear Log</button>
+          <button id="exportBtn" class="btn-ghost" type="button">Export CSV</button>
+          <button id="clearBtn" class="btn-ghost btn-danger" type="button">Clear Log</button>
         </div>
       </div>
 
@@ -213,27 +208,5 @@
   </div>
 
   <script src="script.js"></script>
-  <script>
-    (() => {
-      'use strict';
-      const themeToggleBtn = document.querySelector('[data-theme-btn]');
-      if (!themeToggleBtn) return;
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
-      function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('shms_theme_pref', theme);
-        const isOrigin = theme === 'origin';
-        themeToggleBtn.querySelector('span').textContent = isOrigin ? 'Dark' : 'Light';
-        themeToggleBtn.setAttribute('aria-label', isOrigin ? 'Toggle dark mode' : 'Toggle light mode');
-      }
-      const stored = localStorage.getItem('shms_theme_pref');
-      if (stored) { setTheme(stored); } else if (prefersLight.matches) { setTheme('origin'); }
-      themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || '';
-        const next = current === 'origin' ? '' : 'origin';
-        setTheme(next);
-      });
-    })();
-  </script>
 </body>
 </html>
