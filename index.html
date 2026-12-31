@@ -30,6 +30,12 @@
 
       <div class="header-right">
         <span id="connBadge" class="badge">Disconnected</span>
+        <button class="theme-toggle" aria-label="Toggle light/dark mode" data-theme-btn>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H5a2 2 0 01-2-2V3a2 2 0 012-2h11a2 2 0 012 2v"/><circle cx="10" cy="15" r="6"/><path d="M16 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v"/>
+</svg>
+          <span>Light</span>
+        </button>
       </div>
     </header>
 
@@ -54,7 +60,7 @@
   </button>
 
   <div class="quick-cmd-row">
-    <button class="quick-cmd" type="button" data-cmd="START">Start Scan</button>
+    <button class="quick-cmd" type="button" data-cmd="VIT">Vitals</button>
     <button class="quick-cmd" type="button" data-cmd="ENV">Room Env</button>
     <button class="quick-cmd clear-cmd" type="button" data-cmd="CLEAR">Clear / Mute</button>
   </div>
@@ -207,5 +213,27 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const themeToggleBtn = document.querySelector('[data-theme-btn]');
+      if (!themeToggleBtn) return;
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('shms_theme_pref', theme);
+        const isOrigin = theme === 'origin';
+        themeToggleBtn.querySelector('span').textContent = isOrigin ? 'Dark' : 'Light';
+        themeToggleBtn.setAttribute('aria-label', isOrigin ? 'Toggle dark mode' : 'Toggle light mode');
+      }
+      const stored = localStorage.getItem('shms_theme_pref');
+      if (stored) { setTheme(stored); } else if (prefersLight.matches) { setTheme('origin'); }
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || '';
+        const next = current === 'origin' ? '' : 'origin';
+        setTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>
